@@ -1,0 +1,73 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>اختبر ذكائك 🧠🧠</title>
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Tahoma,sans-serif;background:linear-gradient(135deg,#07111f,#12345a,#0b766e);min-height:100vh;color:#fff}.wrap{max-width:760px;margin:auto;padding:18px}.hero,.card{border-radius:26px;box-shadow:0 15px 45px #0005}.hero{background:#ffffff18;border:1px solid #ffffff30;padding:25px;text-align:center}.hero h1{font-size:36px;margin:5px}.sub{font-size:18px;line-height:1.7}.card{background:#fff;color:#122033;padding:22px;margin-top:18px}.btn,.level,.opt{border:0;border-radius:16px;padding:15px;font-size:18px;font-weight:800;cursor:pointer}.btn{margin:7px}.download{background:#ffd43b;color:#172033}.start{background:#16a085;color:white}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.level{background:#edf2f6;color:#172033;border:3px solid transparent}.level.active{border-color:#13a88e;background:#dffaf4}.stats{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.pill{background:#eef3f7;padding:9px 13px;border-radius:20px;font-weight:800}.q{font-size:24px;font-weight:900;line-height:1.5;margin:18px 0}.options{display:grid;gap:12px}.opt{width:100%;background:#f7f9fb;color:#122033;border:3px solid #d5dde6;text-align:right}.opt.correct{background:#c9f7d8;border-color:#18a34a}.opt.wrong{background:#ffd2d2;border-color:#dc2626}#next{display:none;background:#12345a;color:white;width:100%}.hidden{display:none}.result{text-align:center}.score{font-size:52px;font-weight:900}.footer{text-align:center;margin:18px;opacity:.85}@media(max-width:520px){.levels{grid-template-columns:1fr}.hero h1{font-size:30px}.q{font-size:21px}}
+</style></head><body><div class="wrap">
+<section class="hero"><h1>اختبر ذكائك 🧠🧠</h1><div class="sub">25 سؤال كرة قدم ⚽ + 25 سؤال ذكاء 🧠<br>اختار المستوى وابدأ التحدي!</div><button class="btn download" id="download">⬇️ تحميل التطبيق</button></section>
+<section id="menu" class="card"><h2 style="text-align:center">اختار المستوى</h2><div class="levels"><button class="level active" data-l="easy">سهل 😊</button><button class="level" data-l="medium">متوسط 😎</button><button class="level" data-l="hard">صعب 🔥</button></div><p style="text-align:center;font-weight:800">انت بطل 💪🏆</p><button class="btn start" id="start">🚀 ابدأ يا بطل</button></section>
+<section id="quiz" class="card hidden"><div class="stats"><span class="pill" id="cat"></span><span class="pill" id="prog"></span><span class="pill" id="pts">النقاط: 0</span></div><div class="q" id="q"></div><div class="options" id="opts"></div><button class="btn" id="next">السؤال التالي ➜</button></section>
+<section id="result" class="card result hidden"><h2>🎉 خلصت الاختبار!</h2><div class="score" id="score"></div><p id="msg"></p><button class="btn start" onclick="location.reload()">🔄 العب من جديد</button></section>
+<div class="footer">اختبر نفسك… وشوف هتجيب كام! 🏆</div></div>
+<script>
+const F=[
+["من هو الهداف التاريخي لمنتخب مصر؟",["حسام حسن","محمد صلاح","أحمد حسن","عمرو زكي"],0],
+["كم لاعبًا يشارك من كل فريق داخل الملعب؟",["9","10","11","12"],2],
+["من فاز بكأس العالم 2022؟",["الأرجنتين","فرنسا","البرازيل","ألمانيا"],0],
+["من يُلقب بالبرغوث؟",["رونالدو","ميسي","نيمار","مبابي"],1],
+["كم دقيقة تستغرق المباراة الأصلية؟",["80","90","100","120"],1],
+["من فاز بكأس العالم 2018؟",["فرنسا","كرواتيا","إسبانيا","ألمانيا"],0],
+["من اشتهر بلقب CR7؟",["رونالدو","ميسي","رونالدينيو","كاكا"],0],
+["من النادي المعروف بلقب الميرينغي؟",["برشلونة","ريال مدريد","ليفربول","بايرن"],1],
+["كم مرة فازت مصر بكأس أمم أفريقيا؟",["5","6","7","8"],2],
+["من صاحب الرقم القياسي في الكرات الذهبية؟",["رونالدو","ميسي","زيدان","رونالدينيو"],1],
+["ما لون بطاقة الطرد؟",["أزرق","أصفر","أحمر","أخضر"],2],
+["أين أقيم كأس العالم 2014؟",["روسيا","البرازيل","قطر","جنوب أفريقيا"],1],
+["من نادي محمد صلاح قبل ليفربول؟",["تشيلسي","روما","أرسنال","توتنهام"],1],
+["ما ملعب برشلونة الشهير؟",["سانتياغو برنابيو","أنفيلد","كامب نو","أولد ترافورد"],2],
+["من فاز بدوري أبطال أوروبا 2025؟",["ريال مدريد","إنتر","باريس سان جيرمان","مانشستر سيتي"],2],
+["ما وظيفة الحارس؟",["حراسة المرمى","الهجوم","تنفيذ الركلات فقط","لا مركز له"],0],
+["من يُلقب بالفرعون المصري؟",["محمد صلاح","تريزيجيه","مرموش","حسن شحاتة"],0],
+["أي نادٍ يُلقب بالريدز؟",["ليفربول","أرسنال","تشيلسي","مانشستر يونايتد"],0],
+["ما بطولة أوروبا للمنتخبات؟",["كوبا أمريكا","اليورو","كأس القارات","الأمم الأفريقية"],1],
+["كم نقطة للفوز في الدوري عادة؟",["1","2","3","4"],2],
+["من فاز بكأس العالم 2010؟",["إسبانيا","هولندا","ألمانيا","إيطاليا"],0],
+["من اللاعب البرازيلي الشهير في برشلونة وباريس؟",["رونالدينيو","كافو","روبرتو كارلوس","أدريانو"],0],
+["ما ركلة استئناف اللعب من زاوية الملعب؟",["حرة","جزاء","ركنية","تماس"],2],
+["من فاز بكأس العالم 2006؟",["إيطاليا","فرنسا","البرازيل","الأرجنتين"],0],
+["أين يوجد نادي بايرن ميونخ؟",["إسبانيا","ألمانيا","إيطاليا","إنجلترا"],1]];
+const B=[
+["ما الشيء الذي كلما أخذت منه كبر؟",["الحفرة","الكتاب","العمر","الصندوق"],0],
+["لديك 3 تفاحات وأخذت 2، كم معك؟",["1","2","3","5"],1],
+["ما التالي: 2،4،8،16؟",["20","24","32","36"],2],
+["كيلو حديد أم كيلو ريش؟",["الحديد","الريش","متساويان","حسب الحجم"],2],
+["شيء له أسنان ولا يعض؟",["المشط","الكرسي","القلم","الباب"],0],
+["إذا كان الاثنين، فما اليوم بعد 10 أيام؟",["الأربعاء","الخميس","الجمعة","السبت"],1],
+["ما الرقم المختلف: 3،5،7،9،11؟",["3","7","9","11"],2],
+["4 بنات وكل بنت لها أخ واحد، كم الأبناء؟",["4","5","8","9"],1],
+["ما نصف 100 زائد 10؟",["55","60","50","40"],0],
+["الزاوية بين عقربي الساعة عند 3:00؟",["0","45","90","180"],2],
+["يمشي بلا أرجل ويبكي بلا عيون؟",["السحاب","الكرسي","الكتاب","الحائط"],0],
+["عدد إذا ضربته في نفسه يعطي 49؟",["6","7","8","9"],1],
+["10 شموع أطفأت 3، كم شمعة بقيت؟",["3","7","10","0"],2],
+["كلمة تُكتب خطأ في كل القواميس؟",["خطأ","القاموس","كلمة","صحيح"],0],
+["5 عمال ينجزون عملاً في 5 أيام، عامل واحد بنفس المعدل يحتاج؟",["5 أيام","10 أيام","25 يومًا","يوم"],2],
+["ما التالي: 1،1،2،3،5،8؟",["11","12","13","14"],2],
+["شيء إذا زاد نقص؟",["العمر","المال","الطول","الوزن"],0],
+["أين يوجد بحر بلا ماء؟",["الخريطة","البيت","الكتاب","السماء"],0],
+["عكس كلمة فوق؟",["جانب","تحت","أمام","خلف"],1],
+["20 جنيهًا دفعت 7، الباقي؟",["11","12","13","14"],2],
+["شكل له 3 أضلاع؟",["مربع","دائرة","مثلث","مستطيل"],2],
+["أي شهر فيه 28 يومًا؟",["فبراير فقط","يناير","كل الشهور","أبريل"],2],
+["ما العدد بعد 99؟",["98","100","101","90"],1],
+["وجه بلا فم وعقارب بلا أيدي؟",["الساعة","المرآة","العملة","الكتاب"],0],
+["تجاوزت صاحب المركز الثاني، أصبحت في المركز؟",["الأول","الثاني","الثالث","الأخير"],1]];
+let qs=[],i=0,score=0,level="easy",answered=false;
+document.querySelectorAll(".level").forEach(x=>x.onclick=()=>{document.querySelectorAll(".level").forEach(y=>y.classList.remove("active"));x.classList.add("active");level=x.dataset.l});
+function show(){answered=false;let a=qs[i];cat.textContent=a[4];prog.textContent=(i+1)+" / 50";pts.textContent="النقاط: "+score;q.textContent=a[0];opts.innerHTML="";a[1].forEach((v,n)=>{let b=document.createElement("button");b.className="opt";b.textContent=v;b.onclick=()=>answer(b,n,a[2]);opts.appendChild(b)});next.style.display="none"}
+function answer(b,n,c){if(answered)return;answered=true;document.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(j===c)x.classList.add("correct")});if(n===c)score++;else b.classList.add("wrong");pts.textContent="النقاط: "+score;next.style.display="block"}
+start.onclick=()=>{qs=[...F.map(x=>[...x,"⚽ كرة قدم"]),...B.map(x=>[...x,"🧠 ذكاء"])];if(level!=="easy")qs.sort(()=>Math.random()-.5);i=0;score=0;menu.classList.add("hidden");quiz.classList.remove("hidden");show()};
+next.onclick=()=>{i++;if(i>=50){quiz.classList.add("hidden");result.classList.remove("hidden");scoreEl=score;score.textContent=score+" / 50";msg.textContent=score>=45?"أسطورة! 🔥🏆":score>=35?"ممتاز جدًا! 👏":"حاول مرة تانية وهتكسر الرقم! 💪"}else show()};
+download.onclick=()=>{let a=document.createElement("a");a.href=location.href;a.download="اختبر-ذكائك.html";document.body.appendChild(a);a.click();a.remove()};
+</script></body></html>
